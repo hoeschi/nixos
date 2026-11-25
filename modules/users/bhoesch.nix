@@ -15,6 +15,10 @@
       den.aspects.gui.provides.noctalia
       #den.aspects.gui.provides.classic-shell
 
+      den.aspects.gui.provides.file-manager
+      den.aspects.gui.provides.default-apps
+      den.aspects.gui.provides.apps
+
       den.aspects.system.provides.flatpak
       den.aspects.system.provides.mounting
 
@@ -24,10 +28,14 @@
       den.aspects.development.provides.ai
       den.aspects.development.provides.qmk
       den.aspects.development.provides.qmk-shell
+      den.aspects.development.provides.build-tools
+      den.aspects.development.provides.design-tools
+      den.aspects.development.provides.wireshark
 
       den.aspects.shell.provides.zsh
       den.aspects.shell.provides.fastfetch
       den.aspects.shell.provides.kitty
+      den.aspects.shell.provides.cli-tools
 
       den.aspects.gaming
       den.aspects.media

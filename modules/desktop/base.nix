@@ -8,8 +8,19 @@
     nixos = {
       lib,
       config,
+      pkgs,
       ...
     }: {
+      xdg.portal = {
+        enable = true;
+        extraPortals = with pkgs; [
+          xdg-desktop-portal-gtk
+        ];
+        config.common.default = "*";
+      };
+
+      services.gnome.gnome-keyring.enable = true; # Passwörter merken
+
       # GTK-Apps (Nemo & Co.) lesen gtk-theme/color-scheme über GSettings.
       # Ohne dconf-Backend landen die Werte im Memory-Backend und gehen verloren.
       programs.dconf.enable = lib.mkIf (config.theming.colorSource == "wallpaper") true;

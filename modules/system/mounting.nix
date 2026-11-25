@@ -5,6 +5,13 @@
       config,
       ...
     }: {
+      services.udisks2.enable = true; # USB-Sticks & Co. (Backend für udiskie)
+
+      environment.systemPackages = with pkgs; [
+        samba
+        cifs-utils # für den CIFS-Mount unten
+      ];
+
       systemd.tmpfiles.rules = [
         "d /home/bhoesch/NAS 0755 bhoesch users -"
         "d /home/bhoesch/NAS/Bjarnes_Datenkerker 0755 bhoesch users -"
