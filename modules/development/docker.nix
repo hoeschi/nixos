@@ -3,7 +3,7 @@
     nixos = {
       virtualisation.docker.enable = true; # Docker-Daemon
 
-      # Container dürfen Dienste auf dem Host erreichen (z.B. openssh auf 172.17.0.1)
+      # Container dürfen Dienste auf dem Host erreichen (z.B. openssh auf 172.17.0.1, derzeit auskommentiert)
       networking.firewall.trustedInterfaces = ["docker0"];
     };
 

@@ -46,17 +46,21 @@
       networking.networkmanager.enable = true;
 
       services = {
-        # SSH nur für Docker-Container erreichbar (Docker-Bridge-IP)
-        openssh = {
-          enable = true;
-          listenAddresses = [
-            {
-              addr = "172.17.0.1";
-              port = 22;
-            }
-          ];
-          settings.PasswordAuthentication = false;
-        };
+        # BROKEN: sshd startet beim Boot vor docker.service, die Bridge-IP 172.17.0.1
+        # existiert dann noch nicht -> "Cannot assign requested address", Dienst failed.
+        # Wurde nur für SSH aus Docker-Containern auf den Host gebraucht (seit Juni ungenutzt).
+        # Fix falls wieder nötig:
+        #   systemd.services.sshd = { after = ["docker.service"]; wants = ["docker.service"]; };
+        #openssh = {
+        #  enable = true;
+        #  listenAddresses = [
+        #    {
+        #      addr = "172.17.0.1";
+        #      port = 22;
+        #    }
+        #  ];
+        #  settings.PasswordAuthentication = false;
+        #};
 
         mullvad-vpn.enable = true;
         resolved.enable = true; # systemd DNS-Resolver
