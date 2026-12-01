@@ -27,12 +27,16 @@
       # Bootloader: GRUB mit os-prober (listet andere Betriebssysteme mit auf)
       boot.loader = {
         systemd-boot.enable = false;
-        efi.canTouchEfiVariables = true;
+        efi.canTouchEfiVariables = false;
 
         grub = {
           enable = true;
           efiSupport = true;
           device = "nodev";
+
+          # Nach EFI/BOOT/BOOTX64.EFI installieren: startet auch ohne NVRAM-Eintrag
+          # (geklonte Platte auf neuem Mainboard)
+          efiInstallAsRemovable = true;
 
           useOSProber = true;
         };
