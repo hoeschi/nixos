@@ -32,6 +32,7 @@
   fileSystems."/home/bhoesch/Games" = {
     device = "/dev/disk/by-uuid/49df895b-1622-4011-a02e-3e4c59fa53eb";
     fsType = "ext4";
+    options = ["nofail"];
   };
 
   swapDevices = [
