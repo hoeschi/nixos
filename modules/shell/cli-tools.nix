@@ -3,7 +3,6 @@
   den.aspects.shell.provides.cli-tools = {
     nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
-        neovim
         wget
         curl
         jq

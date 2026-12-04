@@ -32,6 +32,8 @@
       den.aspects.development.provides.design-tools
       den.aspects.development.provides.wireshark
 
+      den.aspects.editor.provides.neovim
+
       den.aspects.shell.provides.zsh
       den.aspects.shell.provides.fastfetch
       den.aspects.shell.provides.kitty
