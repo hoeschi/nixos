@@ -35,9 +35,17 @@
     options = ["nofail"];
   };
 
+  #swapDevices = [
+  #  {device = "/dev/disk/by-uuid/766a381f-0aae-4880-9eb3-411986f80e97";}
+  #];
+
   swapDevices = [
-    {device = "/dev/disk/by-uuid/766a381f-0aae-4880-9eb3-411986f80e97";}
+    {
+      device = "/swapfile";
+      size = 8 * 1024;
+    } # 8 GiB Reserve-Swap auf der SSD
   ];
+  zramSwap.enable = true; # komprimierter Swap im RAM, wird zuerst genutzt
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
