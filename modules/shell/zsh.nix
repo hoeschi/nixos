@@ -28,9 +28,10 @@
           ls = "eza --icons -l";
           v = "nvim";
           vim = "nvim";
-          rebuild-switch = "nixos-rebuild switch --flake ~/nixos --sudo";
-          #rebuild-switch = "nixos-rebuild switch --flake ~/nixos --sudo --log-format internal-json -v |& nom --json";
-          rebuild-switch-upgrade = "nix flake update --flake ~/nixos && nixos-rebuild switch --flake ~/nixos --sudo";
+          #rebuild-switch = "nixos-rebuild switch --flake ~/nixos --sudo";
+          rebuild-switch = "nh os switch ~/nixos";
+          #rebuild-switch-upgrade = "nix flake update --flake ~/nixos && nixos-rebuild switch --flake ~/nixos --sudo";
+          rebuild-switch-update = "nh os switch ~/nixos --update --ask";
         };
 
         initContent = ''
