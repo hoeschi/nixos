@@ -1,10 +1,16 @@
-# Neovim, deklarativ über nixvim (Home-Manager-Modul)
+# Neovim, deklarativ über nixvim (Home-Manager-Modul).
+# Teil-Aspects liegen unter den.aspects.neovim.provides.* (options.nix, keymaps.nix, …)
 {
   den,
   inputs,
   ...
 }: {
   den.aspects.editor.provides.neovim = {
+    includes = [
+      den.aspects.neovim.provides.options
+      den.aspects.neovim.provides.keymaps
+    ];
+
     homeManager = {
       imports = [inputs.nixvim.homeModules.nixvim];
 
@@ -13,32 +19,6 @@
         defaultEditor = true; # setzt EDITOR=nvim
         viAlias = true;
         vimAlias = true;
-
-        globals.mapleader = " ";
-
-        opts = {
-          number = true;
-          relativenumber = true;
-
-          tabstop = 4;
-          shiftwidth = 4;
-          expandtab = true;
-          smartindent = true;
-
-          ignorecase = true;
-          smartcase = true;
-
-          scrolloff = 8;
-          signcolumn = "yes";
-          termguicolors = true;
-          undofile = true;
-        };
-
-        # System-Zwischenablage unter Wayland
-        clipboard = {
-          register = "unnamedplus";
-          providers.wl-copy.enable = true;
-        };
       };
     };
   };
