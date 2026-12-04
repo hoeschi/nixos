@@ -29,6 +29,11 @@
     options = ["fmask=0077" "dmask=0077"];
   };
 
+  fileSystems."/home" = {
+    device = "/dev/disk/by-uuid/323aafef-ecf7-4789-bbe3-42ae0438dc97";
+    fsType = "ext4";
+  };
+
   fileSystems."/home/bhoesch/Games" = {
     device = "/dev/disk/by-uuid/49df895b-1622-4011-a02e-3e4c59fa53eb";
     fsType = "ext4";
