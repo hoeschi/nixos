@@ -1,4 +1,8 @@
-{den, ...}: {
+{
+  den,
+  inputs,
+  ...
+}: {
   den.aspects.gaming = {
     nixos = {pkgs, ...}: {
       programs = {
@@ -16,7 +20,9 @@
       };
 
       environment.systemPackages = with pkgs; [
-        (discord.override {
+        # 2026-12: Discord 1.0.171 on unstable crashes on startup
+        # ("Cannot find module 'discord_desktop_core'"), use stable until fixed
+        ((import inputs.nixpkgs-stable {inherit (pkgs) system config;}).discord.override {
           # OpenASAR hangs on startup with Discord 1.0.168 (no window ever appears)
           #withOpenASAR = true;
           withVencord = true;
