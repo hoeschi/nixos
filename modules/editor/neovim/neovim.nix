@@ -9,6 +9,10 @@
     includes = [
       den.aspects.neovim.provides.options
       den.aspects.neovim.provides.keymaps
+      den.aspects.neovim.provides.cua
+
+      # Plugins
+      den.aspects.neovim.provides.which-key
     ];
 
     homeManager = {
