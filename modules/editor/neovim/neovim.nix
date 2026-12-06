@@ -15,7 +15,7 @@
       den.aspects.neovim.provides.which-key
     ];
 
-    homeManager = {
+    homeManager = {pkgs, ...}: {
       imports = [inputs.nixvim.homeModules.nixvim];
 
       programs.nixvim = {
@@ -23,6 +23,16 @@
         defaultEditor = true; # setzt EDITOR=nvim
         viAlias = true;
         vimAlias = true;
+
+        # Colors from Noctalia's "neovim" template (lua/matugen.lua).
+        # apply.sh greps init.lua for the single-quoted call; nixvim reformats
+        # code to double quotes, so the marker lives in a Lua comment.
+        extraPlugins = [pkgs.vimPlugins.base16-nvim];
+        extraConfigLua = ''
+          -- pcall(require, 'matugen')
+          local ok, matugen = pcall(require, 'matugen')
+          if ok then matugen.setup() end
+        '';
       };
     };
   };
