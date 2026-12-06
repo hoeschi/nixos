@@ -6,6 +6,7 @@
       opts = {
         keymodel = "startsel,stopsel"; # Shift+Pfeil startet Markierung, Pfeil beendet sie
         selectmode = "mouse,key"; # Markierung im Select-Modus: Tippen ersetzt sie
+        selection = "exclusive"; # Zeichen unter dem Cursor gehört nicht zur Markierung (wie in normalen Editoren)
         whichwrap = "<,>,[,]"; # Pfeil links/rechts springt über Zeilenenden
         confirm = true; # :q fragt "Speichern?" statt Fehler
         cursorline = true;
@@ -18,6 +19,13 @@
           key = "<C-s>";
           action = "<cmd>w<CR>";
         }
+
+        {
+            mode = ["n" "i" "v"];
+            key = "<C-q>";
+            action = "<cmd>q<CR>";
+        }
+
 
         # Kopieren / Ausschneiden / Einfügen (Clipboard = unnamedplus)
         {
