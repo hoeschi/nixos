@@ -21,11 +21,10 @@
         }
 
         {
-            mode = ["n" "i" "v"];
-            key = "<C-q>";
-            action = "<cmd>q<CR>";
+          mode = ["n" "i" "v"];
+          key = "<C-q>";
+          action = "<cmd>q<CR>";
         }
-
 
         # Kopieren / Ausschneiden / Einfügen (Clipboard = unnamedplus)
         {
