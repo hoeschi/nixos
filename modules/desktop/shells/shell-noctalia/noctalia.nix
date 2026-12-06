@@ -62,6 +62,7 @@
                     # vscode_code / vscode_codium / antigravity_ide getrennt.
                     "vscode_code" # development/vscode.nix
                     "vscode"
+                    "neovim"
                   ];
                 };
               };
