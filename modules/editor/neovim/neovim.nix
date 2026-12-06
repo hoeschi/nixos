@@ -13,6 +13,7 @@
 
       # Plugins
       den.aspects.neovim.provides.which-key
+      den.aspects.neovim.provides.conform
     ];
 
     homeManager = {pkgs, ...}: {
