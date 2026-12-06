@@ -21,6 +21,13 @@
           enableZshIntegration = true; # config.programs.zsh.enable;
         };
 
+        # Ctrl+Shift+←/→ an Programme durchreichen (z. B. Neovim: wortweise markieren)
+        # statt Tab-Wechsel. Tabs wechseln weiter mit Ctrl+Tab / Ctrl+Shift+Tab.
+        keybindings = {
+          "ctrl+shift+left" = "no_op";
+          "ctrl+shift+right" = "no_op";
+        };
+
         settings = {
           cursor_shape = "beam";
 
