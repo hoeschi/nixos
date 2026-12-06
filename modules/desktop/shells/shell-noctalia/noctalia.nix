@@ -67,11 +67,7 @@
                 };
               };
 
-              services = {
-                calendar = {
-                  enabled = true;
-                };
-              };
+              calendar.enabled = true;
 
               control_center = {
                 calendar = {
@@ -99,7 +95,7 @@
 
                   thickness = 38; # bar cross-axis size in pixels (height for horizontal, width for vertical)
                   background_opacity = 1.0; # 0.0 (transparent) to 1.0 (opaque)
-                  border = "outline"; # color role or #RRGGBB for the bar outline
+                  border = "outline_variant"; # color role or #RRGGBB for the bar outline
                   border_width = 0.0; # inside outline width in pixels; 0 disables it
                   shadow = true; # cast the global [shell.shadow]
                   contact_shadow = false; # dark gradient between an attached panel and the bar (depth at the seam)
@@ -122,7 +118,7 @@
 
                   # Default capsule style for all widgets on this bar (see Widget Capsule section)
                   capsule = true;
-                  capsule_fill = "surface_variant";
+                  capsule_fill = "surface_container";
                   capsule_thickness = 0.76; # capsule size across the bar as a fraction of bar thickness (1.0 fills the bar)
                   capsule_radius = 8.0; # omit for automatic pill radius
                   capsule_opacity = 0.5;
@@ -140,6 +136,8 @@
                   label_source = "name"; # id | name
                   max_label_chars = 6; # truncate long workspace names (e.g. "VESKTOP" → "VE")
                 };
+
+                clock.format = "{:%H:%M  %d.%m.%Y}";
 
                 # Eigenes Plugin, siehe plugins/discord/ (liest niri-Fenstertitel)
                 discord.type = "bhoesch/discord:unread";
